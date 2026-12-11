@@ -448,10 +448,9 @@ def format_timestamp(total_seconds: int | float | None) -> str | None:
 def format_timestamp_precise(total_seconds: int | float | None) -> str | None:
     if total_seconds is None:
         return None
-    seconds = max(0.0, float(total_seconds))
-    minutes = int(seconds // 60)
-    rest = seconds - minutes * 60
-    return f"{minutes:02d}:{rest:05.2f}"
+    hundredths = int(max(0.0, float(total_seconds)) * 100 + 0.5)
+    minutes, rest = divmod(hundredths, 6000)
+    return f"{minutes:02d}:{rest // 100:02d}.{rest % 100:02d}"
 
 
 def normalize_timestamp(value: Any) -> str | None:
